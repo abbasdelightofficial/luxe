@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+  --color-canvas: #FAF8F5;
+  --color-surface: #F3EDE4;
+  --color-surface-deep: #EAE1D5;
+  --color-ink: #181615;
+  --color-ink-muted: #5F564D;
+  --color-border-warm: #E2D9CD;
+  --color-bronze: #8A6B44;
+  --color-bronze-light: #A88960;
+  --color-espresso: #2A231F;
+  --color-success: #2F5D46;
+  --color-warning: #8C5A1E;
+  --color-danger: #8E2F2C;
+}
+
+@layer base {
+  html {
+    background-color: #FAF8F5;
+    color: #181615;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF8F5;
+    color: #181615;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #8A6B44;
+    outline-offset: 2px;
+  }
+}
+
+/* Keyframes for luxury editorial motion (compositor-only transform & opacity) */
+@keyframes luxe-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes luxe-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(1.045);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes luxe-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes luxe-sheen {
+  from {
+    transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(220%, 0, 0) skewX(-18deg);
+  }
+}
+
+@keyframes luxe-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+/* Opt-in entrance classes (safe static fallback when reduced motion is preferred) */
+.luxe-hero-rise {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.luxe-hero-rise-delay-1 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  }
+}
+
+.luxe-hero-rise-delay-2 {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-rise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+  }
+}
+
+.luxe-hero-media {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-scale-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+.luxe-float {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-float 6.5s ease-in-out infinite;
+  }
+}
+
+/* Scroll-triggered reveal transitions */
+.luxe-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .luxe-reveal[data-reveal="hidden"] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+  .luxe-reveal {
+    transition:
+      opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Editorial marquee ribbon with pause support */
+.luxe-marquee-track {
+  display: flex;
+  width: max-content;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: luxe-marquee 34s linear infinite;
+  }
+}
+
+.luxe-marquee-track[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Silk sheen overlay on luxury CTAs & cards */
+.luxe-btn-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.luxe-btn-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgb(255 248 232 / 0.22) 50%,
+    transparent 100%
+  );
+  transform: translate3d(-120%, 0, 0) skewX(-18deg);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .luxe-btn-sheen:hover::after {
+    animation: luxe-sheen 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* Hairline underline link */
+.luxe-link-line {
+  position: relative;
+  display: inline-block;
+}
+
+.luxe-link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background-color: currentColor;
+  transform-origin: right center;
+  transform: scaleX(0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.luxe-link-line:hover::after {
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+/* Top-layer <dialog> animations (discrete transition + scroll containment) */
+dialog:modal {
+  overscroll-behavior: contain;
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+      display 0.34s allow-discrete,
+      overlay 0.34s allow-discrete;
+  }
+}
+
+dialog.luxe-drawer[open] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@starting-style {
+  dialog.luxe-drawer[open] {
+    opacity: 0;
+    transform: translate3d(28px, 0, 0);
+  }
+}
+
+dialog::backdrop {
+  background: rgb(24 22 21 / 0.44);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Subtle luxury glass hairline card */
+.luxe-glass-card {
+  background: rgb(250 248 245 / 0.88);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgb(216 206 192 / 0.85);
+}
+
+/* Responsive accessible data table container */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}

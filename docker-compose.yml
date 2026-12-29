@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: luxe-tresses-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: luxe_tresses
+      POSTGRES_PASSWORD: luxe_dev_password
+      POSTGRES_DB: luxe_tresses
+    ports:
+      - "5435:5432"
+    volumes:
+      - luxe_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U luxe_tresses -d luxe_tresses"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  luxe_pgdata:
+
